@@ -1,0 +1,6 @@
+# Cached BFI pages (re-fetch with: python scrape_ballots.py --refresh)
+data/raw/
+data/scrape_run.out
+# Ballot tables: rebuilt from the cache; not published as a separate dataset
+data/*.csv
+__pycache__/

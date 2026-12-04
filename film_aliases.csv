@@ -1,0 +1,34 @@
+from_id,to_id,status,basis,note
+x-5-year-diary-1982,x-five-year-diary-1982,merge,same title,5-Year vs Five Year
+x-crip-camp-a-disability-revolution-2020,x-crip-camp-2020,merge,same title,subtitle added
+x-the-all-around-reduced-personality-redupers-1978,x-die-allseitig-reduzierte-personlichkeit-redupers-1978,merge,translation,"both end in 'Redupers'; same director, year"
+x-scenes-from-under-childhood-i-iv-1967,x-scenes-from-under-childhood-1967,merge,same title,parts I-IV = the whole work
+x-laputa-castle-in-the-sky-1989,x-castle-in-the-sky-1986,merge,same title,same director; 1989 is a release year elsewhere
+x-lenfant-secret-1982,x-enfant-secret-1979,merge,same title,article added; 1979 vs 1982 (production vs release)
+x-este-es-el-el-romance-del-aniceto-y-la-francisca-de-como-quedo-trunco-comenzo-la-tristeza-y-unas-pocas-cosas-mas-1965,x-este-es-el-romance-del-aniceto-y-la-francisca-de-como-quedo-trunco-comenzo-la-tristeza-y-unas-pocas-cosas-mas-1966,merge,typo,doubled 'El'; 1965 vs 1966
+x-el-romance-del-aniceto-y-la-francisca,x-este-es-el-romance-del-aniceto-y-la-francisca-de-como-quedo-trunco-comenzo-la-tristeza-y-unas-pocas-cosas-mas-1966,merge,same title,short form of the full title; same director
+x-inner-and-outer-space,x-outer-and-inner-space-1966,merge,same title,words reversed; same director (Warhol)
+x-nitrate-kisses-2008,x-nitrate-kisses-1992,merge,same title,same title and director; 2008 is a wrong year
+x-twin-peaks-tener-return-2017,x-twin-peaks-the-return-2017,merge,typo,Tener -> The
+x-twin-peaks-season-3-2017,x-twin-peaks-the-return-2017,merge,same title,season 3 (2017) is The Return
+x-episode-8-of-season-3-of-twin-peaks-2017,x-twin-peaks-the-return-part-8-2017,merge,same title,season 3 episode 8 = The Return Part 8
+x-simone-barbes-or-the-virtue-1980,x-simone-barbes-ou-la-vertu-1980,merge,translation,literal English translation; same director and year
+x-simone-barbes-or-virtue-1980,x-simone-barbes-ou-la-vertu-1980,merge,translation,literal English translation; same director and year
+x-our-voice-of-earth-memory-and-future-1981,x-nuestra-voz-de-tierra-memoria-y-futuro-1981,merge,translation,literal English translation; same directors and year
+x-bilder-der-welt-und-inschrift-des-krieges-1989,x-images-of-the-world-and-the-inscription-of-war-1988,merge,translation,literal translation; same director; 1988 vs 1989
+x-sound-and-fury-1988,x-de-bruit-et-de-fureur-1988,merge,translation,literal translation; same director and year
+x-down-there-2006,x-la-bas-2006,merge,translation,literal translation; same director and year
+x-fragile-as-the-world-2001,x-fragil-como-o-mundo-2001,merge,translation,literal translation; same director and year
+x-misunderstood-1966,x-incompreso-1966,merge,translation,literal translation; same director and year
+x-dragon-gate-inn-1967,x-dragon-inn-1967,merge,alternate title,same director and year; Dragon Gate Inn is believed to be an alternate English title
+x-csillagosok-katonak-1967,x-the-red-and-the-white-1967,merge,alternate title,same director and year; Hungarian original title (not a literal translation)
+x-season-of-the-devil-2018,x-ang-panahon-ng-halimaw-2018,merge,alternate title,same director and year; English title of the Tagalog original
+x-spoor-2017,x-pokot-2017,merge,alternate title,same director and year; English release title of Pokot
+x-the-poem-of-hayachine-valley-1982,x-ode-to-mt-hayachine-1982,merge,alternate title,same director and year; two English renderings?
+x-twin-peaks-the-return-part-8-2017,x-twin-peaks-the-return-2017,merge,part vs whole,one episode of The Return; merge or keep as its own node?
+x-twin-peaks-2017,x-twin-peaks-the-return-2017,merge,part vs whole,"'Twin Peaks' entries dated 2017, 1990 and 1990-2017 are clustered together; series as a whole vs The Return"
+x-twin-peaks-pilot-1990,x-twin-peaks-2017,keep,part vs whole,pilot episode vs the series
+x-five-year-diary-reel-22-a-short-affair-and-going-crazy-august-23-september-1-1982-1982,x-five-year-diary-1982,merge,part vs whole,one reel of Five Year Diary
+x-five-year-diary-reel-80-emily-died-may-14-september-26-1994-1994,x-five-year-diary-1982,merge,part vs whole,one reel of Five Year Diary
+x-a-bread-factory-part-one-for-the-sake-of-gold-2018,x-a-bread-factory-parts-1-and-2-2018,merge,part vs whole,part one vs both parts
+x-film-ist-1-12-1998,x-film-ist-1-2-1998,merge,part vs whole,Film Ist sections 1-12 vs 1-2 (1-2 and 1-6 were already auto-clustered)

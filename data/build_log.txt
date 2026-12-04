@@ -1,0 +1,145 @@
+INDEX    2115 voters: {'critic': 1635, 'director': 480}
+INDEX    BFI reports 1639 critics / 480 directors; the index lists 1635 / 480
+COUNTRY  34 voters have no country: antoneta-alamat-kusijanovic, sy-alassane, roy-andersson, bertrand-bonello, kristoffer-borgli, elegance-bratton, roger-corman, julie-dash, michael-dudok-de-wit, cheryl-dunye, clea-duvall, james-gray, margo-harkin, bong-joon-ho, isaac-julien, aki-kaurismaki, bora-kim, amanda-kramer, nanouk-leopold, george-miller, calin-peter-netzer, georgia-oakley, gary-oldman, anand-patwardhan, sally-potter, joao-pedro-rodrigues, jane-schoenbrun, michael-schultz, martin-scorsese, shaunak-sen, margaret-smith, isabelle-stever, ondi-timoner, nora-twomey
+SWAP     omar-ahmed: 'Gangs of Wasseypur' had year/director swapped ('Anurag Kashyap' / '2012')
+COUNT    sy-alassane (director): 9 films on ballot
+COUNT    inacio-araujo (critic): 9 films on ballot
+COUNT    ed-buscombe (critic): 8 films on ballot
+COUNT    esther-jemila-chukwuma (critic): 7 films on ballot
+DROP     edgardo-cozarinsky: placeholder entry '---'
+DROP     edgardo-cozarinsky: placeholder entry '---'
+COUNT    nina-danino (director): 8 films on ballot
+COUNT    pete-docter (director): 9 films on ballot
+COUNT    geoff-dyer (critic): 5 films on ballot
+COUNT    alexis-gambis (director): 1 films on ballot
+SWAP     ruben-garcia-lopez: 'Dog Star Man' had year/director swapped ('Stan Brakhage' / '1964')
+COUNT    steven-hanley (critic): 9 films on ballot
+COUNT    susanna-helke (critic): 9 films on ballot
+COUNT    adina-hoffman (critic): 3 films on ballot
+COUNT    pirjo-honkasalo (director): 8 films on ballot
+COUNT    carmen-jaquier (director): 9 films on ballot
+COUNT    murielle-joudet (critic): 2 films on ballot
+COUNT    isaac-julien (director): 9 films on ballot
+SWAP     venkateswaran-narayanan: 'The Apu Trilogy' had year/director swapped ('Satyajit Ray' / '1965-1969')
+COUNT    bill-nichols (critic): 5 films on ballot
+COUNT    panah-panahi (director): 7 films on ballot
+COUNT    pawel-pawlikowski (director): 9 films on ballot
+COUNT    alexander-payne (director): 9 films on ballot
+COUNT    yvonne-rainer (director): 5 films on ballot
+SWAP     kivu-ruhorahoza: 'Andhaa Kaanoon' had year/director swapped ('T. Rama Rao' / '1983')
+COUNT    michael-snow (director): 4 films on ballot
+SWAP     alissa-wilkinson: 'The Prison in 12 Landscapes' had year/director swapped ('Brett Story' / '2016')
+AUTO     'U.S. Go Home' (1994) -> catalogue 'U.S. GO HOME' (1994) x3
+AUTO     'The Lord of the Rings: The Return of the King (Extended Edition)' (2003) -> catalogue 'The Lord of the Rings The Return of the King' (2003) x1
+AUTO     'The Lord of the Rings: The Fellowship of the Ring (Extended Edition)' (2001) -> catalogue 'The Lord of the Rings The Fellowship of the Ring' (2001) x1
+AUTO     'The Lord of the Rings: The Two Towers (Extended Edition)' (2002) -> catalogue 'The Lord of the Rings The Two Towers' (2002) x1
+AUTO     'La maison des bois' () -> catalogue 'La MAISON DES BOIS' (2000) x1
+AUTO     'All the Presidents Men' (1976) -> catalogue "All the President's Men" (1976) x1
+CLUSTER  x-gangs-of-wasseypur-2012: Gangs of Wasseypur (2012; Anurag Kashyap) x4 | GANGS OF WASSEYPUR (2012; ANURAG KASHYAP) x1
+CLUSTER  x-uski-roti-1969: Uski Roti (1969; Mani Kaul) x2 | Uski Roti / Our Daily Bread (1969; Mani Kaul) x1
+CLUSTER  x-dekalog-decalogue-1989: Dekalog (Decalogue) (1989; Krzysztof Kieslowski) x3 | Dekalog (Decalogue) (1989; Krzysztof Kieślowski) x3 | Decalogue (; Krzysztof Kieslowski) x1 | Decalogue (1988; Krzystof Kieslowski) x1 | Decalogue (1988; Krzysztof Kieslowski) x1 | Dekalog (Decalogue) (1987-1989; Krzysztof Kieslowski) x1 | Dekalog (decalogue) (1988; Krzystzof Kieslowski) x1 | Dekalog (decalogue) (1988; Krzysztof Kieślowski) x1 | Dekalog (decalogue) (1988/1989; Krzysztof Kieślowski) x1 | The Decalogue (; Krzysztof Kieślowski) x1 | The Decalogue (1988; Krzysztof Kieślowski) x1 | The Decalogue (1989; Krzysztof Kieslowski) x1 | The Decalogue (1989; Krzysztof Kieślowski) x1
+CLUSTER  x-notebook-1963: Notebook (1963; Marie Menken) x2 | Notebook (1962; Marie Menken) x1
+CLUSTER  x-bound-1996: Bound (1996; Lana Wachowski, Lilly Wachowski) x1 | Bound (1996; Lana and Lilly Wachowski) x1
+CLUSTER  x-invasion-1969: Invasión (1969; Hugo Santiago) x3 | Invasion (1969; Hugo Santiago) x2 | Invasion (1968; Hugo Santiago) x1
+CLUSTER  x-reminiscences-of-a-journey-to-lithuania-1972: Reminiscences of a Journey to Lithuania (1972; Jonas Mekas) x2 | Reminiscences of a Journey to Lithuania (; Mekas) x1
+CLUSTER  x-vivir-en-sevilla-1978: Vivir en Sevilla (1978; Gonzalo García Pelayo) x5 | vivir en sevilla (; gonzalo garcia-pelayo) x1
+CLUSTER  x-dog-star-man-1964: Dog Star Man (1964; Stan Brakhage) x4 | Dog Star Man (1961-1964; Stan Brakhage) x1 | Dog Star Man (1961~64; stan Brackage) x1
+CLUSTER  x-superstar-the-karen-carpenter-story-1987: Superstar: The Karen Carpenter Story (1987; Todd Haynes) x2 | Superstar: The Karen Carpenter Story (1988; Todd Haynes) x2 | Superstar: The Karen Carpenter Story (1989; Todd Haynes) x1
+CLUSTER  x-fuses-1967: Fuses (1967; Carolee Schneemann) x4 | Fuses (1964-1967; Carolee Schneemann) x2 | Fuses (1964-67; Carolee Schneemann) x1 | Fuses (1967; Carolee Scheemann) x1
+CLUSTER  x-speed-racer-2008: Speed Racer (2008; Lana Wachowski and Lilly Wachowski) x1 | Speed Racer (2008; Lana Wachowski, Lilly Wachowski) x1 | Speed Racer (2008; Lilly Wachowski, Lana Wachowski) x1 | Speed Racer (2008; The Wachowski Sisters) x1
+CLUSTER  x-agarrando-pueblo-1977: Agarrando Pueblo (1977; Carlos Mayolo & Luis Ospina) x1 | Agarrando pueblo (1978; Luis Ospina, Carlos Mayolo) x1 | Agarrando pueblo (The Vampires of Poverty) (1978; Carlos Mayolo / Luis Ospina) x1 | The Vampires of Poverty (1977; Carlos Mayolo and Luis Ospina) x1 | The Vampires of Poverty (Agarrando Pueblo) (1977; Luis Ospina & Carlos Mayolo) x1 | The Vampires of Poverty (Agarrando pueblo) (1977; Carlos Mayolo and Luis Ospina) x1
+CLUSTER  x-the-consequences-of-feminism-1906: THE CONSEQUENCES OF FEMINISM (1906; Alice Guy Blaché) x1 | The Consequences of Feminism (1906; Alice Guy-Blaché) x1
+CLUSTER  x-material-2009: MATERIAL (2009; Thomas Heise) x1 | Material (2009; Thomas Heise) x1
+CLUSTER  x-peggy-and-fred-in-hell-1985: Peggy and Fred in Hell (1984-2016; Leslie Thornton) x2 | Peggy and Fred in Hell (1983 – 2015; Leslie Thornton) x1 | Peggy and Fred in Hell (1985; Leslie Thornton) x1 | Peggy and Fred in Hell (2002; Leslie Thornton) x1
+CLUSTER  x-interview-1970: Interview (1970; Mrinal Sen) x1 | The Interview (1971; Mrinal Sen) x1
+CLUSTER  x-sicilia-1999: Sicilia! (1999; Danièle Huillet, Jean-Marie Straub) x2 | Sicilia! (1998; Danièle Huillet and Jean-Marie Straub) x1 | Sicilia! (1999; Daniele Huillet, Jean-Marie Straub) x1 | Sicilia! / Sicily! (1999; Danièle Huillet / Jean-Marie Straub) x1
+CLUSTER  x-the-dreamed-path-2016: The Dreamed Path (2016; Angela Schanelec) x2 | Traumhafte Weg (The Dreamed Path) (2016; Angela Schanelec) x2
+CLUSTER  x-seasons-of-the-year-1975: Seasons of the Year (1975; Artavazd Pelechian) x1 | The Seasons of the Year (1975; Artavazd Pelechian) x1
+CLUSTER  x-the-last-black-man-in-san-francisco-2019: The Last Black Man in San Francisco (2019; Joe Talbot) x2 | The last Black Man in San Francisco (2019; Joe Talbot) x1
+CLUSTER  x-star-spangled-to-death-2004: Star Spangled to Death (2004; Ken Jacobs) x2 | Star spangled to death (2004; Ken Jacobs) x1
+CLUSTER  x-bukchon-banghyang-the-day-he-arrived-2011: Bukchon Banghyang (The Day He Arrived) (2011; Hong Sangsoo) x3 | Bukchon Banghyang (The Day He Arrived) (2011; Hong songsoo) x1
+CLUSTER  x-l-cohen-2017: L. Cohen (2017; James Benning) x1 | L. Cohen (2018; James Benning) x1
+CLUSTER  x-leon-g-damas-1994: Leon G. Damas (1994; Sarah Maldoror) x1 | LÉON G. DAMAS (1994; Sarah Maldoror) x1
+CLUSTER  x-f-for-fake-1973: F for Fake (1973; Orson Welles) x7 | F For Fake (1973; Orson Welles) x5 | "F For Fake" (1975; Orson Welles) x1 | F FOR FAKE (; Orson Welles) x1 | F for Fake (; Orson Welles) x1 | F for Fake [Vérités et mensonges] (1973; Orson Welles) x1
+CLUSTER  x-twin-peaks-the-return-2017: Twin Peaks: The Return (2017; David Lynch) x10 | Twin Peaks : The Return (2018; David Lynch) x1 | Twin Peaks The Return (2017; David Lynch) x1 | Twin Peaks the Return (2017; David Lynch) x1 | Twin Peaks: The Return (2017; David Lynch and Mark Frost) x1 | Twin Peaks: The Return. (2017; David Lynch) x1
+CLUSTER  x-canta-delle-marane-1961: Canta delle marane (1961; Cecilia Mangini) x1 | La canta delle marane (1961; Cecilia Mangini) x1 | La canta delle marane (1962; Cecilia Mangini) x1
+CLUSTER  x-denen-ni-shisu-pastoral-hide-and-seek-1974: DENEN NI SHISU (PASTORAL HIDE-AND-SEEK) (1974; Shuji Terayama) x1 | DENEN NI SHISU (PASTORAL HIDE-AND-SEEK) (1974; Shūji Terayama) x1 | Pastoral Hide-and-Seek (1974; Terayama Shûji) x1
+CLUSTER  x-von-heute-auf-morgen-1996: Von heute auf morgen (1996; Danièle Huillet, Jean-Marie Straub) x1 | Von heute auf morgen (From Today Until Tomorrow) (1996; Jean-Marie Straub and Danièle Huillet) x1
+CLUSTER  x-aguaespejo-granadino-1955: Aguaespejo Granadino (1955; José Val del Omar) x1 | Aguaespejo granadino (1955; José Val del Omar) x1
+CLUSTER  x-yama-attack-to-attack-1985: YAMA - ATTACK TO ATTACK (1985; Mitsuo Sato & Kyoichi Yamaoka) x1 | Yama - yararetara yarikaese (1985; Satō Mitsuo & Yamaoka Kyōichi) x1
+CLUSTER  x-salesman-1969: Salesman (1969; Albert Maysles, David Maysles, Charlotte Zwerin) x2 | Salesman (1969; Albert and David Maysles and Charlotte Zwerin) x2 | Salesman (1968; Albert Maysles, David Maysles, Charlotte Zwerin) x1
+CLUSTER  x-everything-everywhere-all-at-once-2022: Everything Everywhere All at Once (2022; Dan Kwan, Daniel Scheinert) x2 | Everything Everywhere All At Once (2022; Daniel Kwan and Daniel Scheinert) x1 | Everything Everywhere All At Once (2022; Daniel Kwan, Daniel Scheinert) x1 | Everything Everywhere All at Once (2022; Daniel Kwan, Daniel Scheinert) x1
+CLUSTER  x-este-es-el-romance-del-aniceto-y-la-francisca-de-como-quedo-trunco-comenzo-la-tristeza-y-unas-pocas-cosas-mas-1966: Este es el romance del Aniceto y la Francisca, de cómo quedó trunco, comenzó la tristeza y unas pocas cosas más... (1966; Leonardo Favio) x1 | Este es el romance del Aniceto y la Francisca, de cómo quedó trunco, comenzó la tristeza y unas pocas cosas más... (1967; Leonardo Favio) x1
+CLUSTER  x-feherlofia-1981: FEHÉRLOFIA (1981; Marcell Jankovics) x1 | FEHÉRLOFIA (SON OF THE WHITE HORSE) (1981; Marcell Jankovics) x1 | Fehérlofia (SON OF THE WHITE HORSE) (1981; Marcell Jankovics) x1
+CLUSTER  x-its-such-a-beautiful-day-2012: It's Such a Beautiful Day (2012; Don Hertzfeldt) x5 | It's Such A Beautiful Day (2012; Don Hertzfeldt) x3
+CLUSTER  x-eniaios-1991: Eniaios (1991; Gregory J. Markopoulos) x1 | Eniaios (Ongoing; Gregory J. Markopoulos) x1 | Eniaios (c. 1982-1992; Gregory J. Markopoulos) x1
+CLUSTER  x-house-of-hummingbird-2018: House of Hummingbird (2018; Bora Kim) x1 | House of Hummingbird (2018; Kim Bora) x1
+CLUSTER  x-beskonechnost-infinitas-1992: Beskonechnost (Infinitas) (1992; Marlen Khutsiev) x1 | INFINITAS (Infinity) (1992; Marlen Khutsiev (Chuchiev)) x1
+CLUSTER  x-free-radicals-1958: Free Radicals (1958; Len Lye) x2 | Free Radicals (1958/1979; Len Lye) x1
+CLUSTER  x-the-body-remembers-when-the-world-broke-open-2019: THE BODY REMEMBERS WHEN THE WORLD BROKE OPEN (2019; Elle-Máijá Tailfeathers and Kathleen Hepburn) x1 | The Body Remembers When the World Broke Open (2019; Elle-Máijá Tailfeathers and Kathleen Hepburn) x1 | The Body Remembers When the World Broke Open (2019; Kathleen Hepburn, Elle-Máijá Tailfeathers) x1
+CLUSTER  x-cafe-lumiere-2003: Café Lumière (2003; Hou Hsiao-hsien) x2 | Café Lumière (2003; Hou Hsaio-hsien) x1
+CLUSTER  x-images-of-the-world-and-the-inscription-of-war-1988: Images of the World and the Inscription of War (1988; Harun Farocki) x2 | Images of the World and the Inscription of War (1989; Harun Farocki) x2
+CLUSTER  x-ceux-de-chez-nous-1915: Ceux de chez nous (1915 / 1952; Sacha GUITRY) x1 | Ceux de chez nous (1915-1952; Sacha Guitry, Frédéric Rossif) x1
+CLUSTER  x-femmes-femmes-1974: Femmes Femmes (1974; Paul Vecchiali) x1 | Femmes Femmes (1974; Paul Vecchialli) x1 | Femmes femmes (1974; Paul Vecchiali) x1 | Femmes, femmes (1974; Paul Vecchiali) x1
+CLUSTER  x-twin-peaks-2017: Twin Peaks (1990-2017; David Lynch) x2 | Twin Peaks (2017; David Lynch) x2 | Twin Peaks (1990; David Lynch) x1 | Twin Peaks (TV series) (1990-1991, 2017; David Lynch and others) x1
+CLUSTER  x-all-my-life-1966: All My Life (1966; Bruce Baillie) x7 | ALL MY LIFE (1966; Bruce Baillie) x1 | All my Life (1966; Bruce Baillie) x1
+CLUSTER  x-fuego-en-castilla-1960: Fuego en Castilla (1960; José Val del Omar) x2 | Fuego en Castilla (1961; José Val del Omar) x1
+CLUSTER  x-leben-brd-how-to-live-in-the-german-federal-republic-1990: LEBEN BRD (HOW TO LIVE IN THE German Federal Republic) (1990; Harun Farocki) x1 | Leben - BRD (1990; Harun Farocki) x1 | Leben BRD (1990; Harun Farocki) x1
+CLUSTER  x-sho-o-suteyo-machi-e-deyo-throw-away-your-books-lets-go-into-the-streets-1971: SHO O SUTEYO, MACHI E DEYO (THROW AWAY YOUR BOOKS, LET'S GO INTO THE STREETS) (1971; Shuji Terayama) x1 | SHO O SUTEYO, MACHI E DEYO (THROW AWAY YOUR BOOKS, LET'S GO INTO THE STREETS) (1971; Shûji Terayama) x1 | SHO O SUTEYO, MACHI E DEYO (THROW AWAY YOUR BOOKS, LET'S GO INTO THE STREETS) (1971; Shūji Terayama) x1
+CLUSTER  x-five-year-diary-1982: Five Year Diary (1981 - 1997; Anne Charlotte Robertson) x1 | Five Year Diary (1981-1997; Anne Charlotte Robertson) x1 | Five Year Diary (1982; Anne Charlotte Robertson) x1 | Five Year Diary (sections) (1997; Anne Charlotte Robertson) x1
+CLUSTER  x-sortie-dusine-1895: SORTIE D'USINE (1896; Lumière) x1 | SORTIE D'USINE (Workers Leaving the Lumière Factory) (1895; Louis & Auguste Lumière) x1 | Sortie d'usine (1895; Lumière) x1
+CLUSTER  x-the-clock-2010: The Clock (2010; Christian Marclay) x5 | THE CLOCK (2010; Christian Marclay) x1
+CLUSTER  x-johnny-flash-1986: Johnny Flash (1986; Werner Nekes) x1 | Johnny Flash (1987; Werner Nekes) x1
+CLUSTER  x-i-am-somebody-1970: I Am Somebody (1970; Madeline Anderson) x3 | I Am Somebody (1969; Madeline Anderson) x1 | I am Somebody (1970; Madeline Anderson) x1
+CLUSTER  x-nazareno-cruz-y-el-lobo-1975: Nazareno Cruz y el Lobo (1975; Leonardo Favio) x2 | Nazareno Cruz y el lobo (1975; Leonardo Favio) x2
+CLUSTER  x-the-other-side-of-the-wind-2018: The Other Side of the Wind (2018; Orson Welles) x2 | THE OTHER SIDE OF THE WIND (1970-2018; Orson Welles) x1
+CLUSTER  x-falling-lessons-1992: Falling Lessons (1992; Amy Halpern) x1 | Falling Lessons (1993; Amy Halpern) x1
+CLUSTER  x-the-woolworths-choir-of-1979-2012: The Woolworths Choir of 1979 (2012; Elisabeth Price) x1 | The Woolworths Choir of 1979 (2012; Elizabeth Price) x1
+CLUSTER  x-dyketactics-1974: Dyketactics (1974; Barbara Hammer) x2 | DYKETACTICS (1974; Barbara Hammer) x1
+CLUSTER  x-appunti-per-unorestiade-africana-1970: Appunti per un'Orestiade Africana (1970; Pier Paolo Pasolini) x1 | Appunti per un'Orestiade africana (1970; Pier Paolo Pasolini) x1 | Appunti per un'orestiade africana (1970; Pier Paolo Pasolini) x1
+CLUSTER  x-reassemblage-1982: Reassemblage (1982; Trinh T. Minh-ha) x4 | Reassemblage (1982; Trinh T Minh-ha) x1
+CLUSTER  x-southland-tales-2006: Southland Tales (2006; Richard Kelly) x2 | Southland Tales (2005; Richard Kelly) x1
+CLUSTER  x-mer-dare-1983: Mer dare (1983; Artavazd Pelechian) x1 | Our Century (Mer dare) (1983; Artavazd Peleshian) x1
+CLUSTER  x-uzak-2002: Uzak (2002; Nuri Bilge Ceylan) x2 | UZAK (2002; Nuri Bilge Ceylan) x1
+CLUSTER  x-lost-lost-lost-1976: Lost, Lost, Lost (1976; Jonas Mekas) x2 | Lost Lost Lost (1976; Jonas Mekas) x1
+CLUSTER  x-the-red-and-the-white-1967: The Red and the White (1967; Miklos Jancso) x2 | The Red and the White (1967; Miklós Jancsó) x2 | The Red and the White (1967; Miklos Jancsó) x1
+CLUSTER  x-apu-trilogy-1955: Apu Trilogy (1955, 1956, 1959; Satyajit Ray) x1 | The Apu Trilogy (1950-1959; Satyajit Ray) x1 | The Apu Trilogy (1965-1969; Satyajit Ray) x1 | The Apu trilogy (; Satyajit Ray) x1
+CLUSTER  x-heimat-a-chronicle-of-germany-1984: Heimat: A Chronicle of Germany (1984; Edgar Reitz) x2 | Heimat (1984; Edgar Reitz) x1 | Heimat - Eine Chronik in elf Teilen (Heimat: A Chronicle of Germany) (1984; Edgar Reitz) x1 | Heimat - Eine Deutsche Chronik (1984; Edgar Reitz) x1
+CLUSTER  x-simone-barbes-ou-la-vertu-1980: Simone Barbes ou la vertu (1980; Marie-Claude Treilhou) x1 | Simone Barbès ou la Vertu (1980; Marie-Claude Treilhou) x1 | Simone Barbès ou la vertu (1980; Marie-Claude Treilhou) x1
+CLUSTER  x-in-the-street-1944: In the Street (1944-46; Helen Levitt (w James Agee and Janet Loeb)) x1 | In the Street (1944-48; Helen Levitt, Janice Loeb, James Agee) x1
+CLUSTER  x-hat-wolff-von-amerongen-konkursdelikte-begangen-2004: Hat Wolff von Amerongen Konkursdelikte begangen? (2004; Gerhard Benedikt Friedl) x1 | Hat Wolff von Amerongen Konkursdelikte begangen? (2004; Gerhard Friedl) x1
+CLUSTER  x-naked-spaces-living-is-round-1985: Naked Spaces, Living is Round (1985; Trinh T Minh-ha) x1 | Naked Spaces: Living is Round (1985; Trinh T. Minh-ha) x1
+CLUSTER  x-why-is-yellow-the-middle-of-the-rainbow-1994: Why Is Yellow the Middle of the Rainbow? (1984/1994; Kidlat Tahimik) x1 | Why Is Yellow the Middle of the Rainbow? (1994; Kidlat Tahimik) x1
+CLUSTER  x-film-ist-1-2-1998: Film Ist. (1-2) (1996–2002; Gustav Deutsch) x1 | Film ist. (1-6) (1998; Gustav Deutsch) x1
+CLUSTER  x-notes-for-an-african-oresteia-1969: Notes for an African Oresteia (; Pier Paolo Pasolini) x1 | Notes for an African Oresteia (1969; Pier paolo Pasolini) x1
+CLUSTER  x-homeland-iraq-year-zero-2015: Homeland (Iraq Year Zero) (2015; Abbas Fahdel) x1 | Homeland: Iraq Year Zero (2015; Abbas Fahdel) x1
+CLUSTER  x-twice-a-man-1963: Twice A Man (1963; Gregory Markopoulos) x1 | Twice a Man (1963; Gregory Markopoulos) x1
+CLUSTER  x-closeness-2017: Closeness (2017; Kantemir Balagov) x1 | Теснота (Closeness) (2017; Kantemir Balagov) x1
+CLUSTER  x-ya-qua-pas-baiser-1971: Y'a qu'à pas baiser (1971; Carole Roussopoulos) x1 | Y'a qu'à pas baiser (Just Don't Fuck) (1971; Carole Roussopoulos) x1
+CLUSTER  x-anna-1975: Anna (1975; Alberto Grifi & Massimo Sarchielli) x1 | Anna (1975; Alberto Grifi, Massimo Sarchielli) x1
+CLUSTER  x-linvitation-au-voyage-1927: L'Invitation au Voyage (1927; Germaine Dulac) x1 | L'invitation au voyage (1927; Germaine Dulac) x1
+CLUSTER  x-crip-camp-2020: Crip Camp (; ) x1 | Crip Camp (2020; James Lebrecht, Nicole Newnham) x1
+CLUSTER  x-notre-nazi-1984: Notre Nazi (1984; Robert Kramer) x1 | Notre nazi (1984; Robert Kramer) x1
+CLUSTER  x-twin-peaks-the-return-part-8-2017: Twin Peaks. The Return, Part 8 (2017; David Lynch) x1 | Twin Peaks: The Return Part 8 (2017; David Lynch) x1
+CLUSTER  x-szurkulet-twilight-1990: SZÜRKÜLET (TWILIGHT) (1990; Gyorgy Feher) x1 | SZÜRKÜLET (TWILIGHT) (1990; György Fehér) x1
+CLUSTER  x-le-tempestaire-1947: Le Tempestaire (1947; Jean Epstein) x1 | Le Tempestaire (1948; Jean Epstein) x1
+CLUSTER  x-napun-younghwa-timeless-bottomless-bad-movie-1997: NAPUN YOUNGHWA (Timeless, Bottomless Bad Movie) (1997; Jang Sun-woo) x1 | Timeless Bottomless Bad Movie (1997; Jang Sun-woo) x1
+CLUSTER  x-nuestra-voz-de-tierra-memoria-y-futuro-1981: Nuestra Voz de Tierra, Memoria y Futuro (1981; Marta Rodríguez & Jorge Silva) x1 | Nuestra voz de tierra, memoria y futuro (1981; Marta Rodriguez and Jorge Silva) x1
+CLUSTER  x-o-j-made-in-america-2016: O. J.: Made in America (2016; Ezra Edelman) x1 | O.J. Made in America (2016; Ezra Edelman) x1
+CLUSTER  x-perfect-blue-1997: Perfect Blue (1997; Satoshi Kon) x3 | Perfect Blue (1998; Satoshi Kon) x1
+CLUSTER  x-atanarjuat-the-fast-runner-2001: Atanarjuat: The Fast Runner (2001; Zacharias Kunuk) x2 | Atanarjuat The Fast Runner (2001; Zacharias Kunuk) x1
+CLUSTER  x-rameaus-nephew-by-diderot-thanx-to-dennis-young-by-wilma-schoen-1974: 'Rameau's Nephew' by Diderot (Thanx to Dennis Young) by Wilma Schoen (1974; Michael Snow) x2 | Rameau's Nephew by Diderot (Thanx to Dennis Young) by Wilma Schoen (1974; Michael Snow) x1
+CLUSTER  x-the-art-of-vision-1965: The Art of Vision (1961-1965; Stan Brakhage) x1 | The Art of Vision (1965; Stan Brakhage) x1
+CLUSTER  x-no-sex-last-night-1996: No Sex Last Night (1996; Sophie Calle) x2 | Double Blind/No Sex Last Night (1996; Sophie Calle/Greg Shepard) x1
+CLUSTER  x-other-mens-women-1931: Other Men's Women (1931; William A. Wellman) x2 | Other Men's Women (1931; William Wellman) x1
+CLUSTER  x-still-here-2000: still/here (2000; Christopher Harris) x1 | still/here (2001; Christopher Harris) x1
+CLUSTER  x-lhomme-atlantique-1981: L'homme Atlantique (1981; Marguerite Duras) x1 | L'homme atlantique (1981; Margueritte Duras) x1
+CLUSTER  x-oh-willy-2012: Oh Willy (2012; Emma De Swaef and Marc James Roels) x1 | Oh Willy... (2012; Emma De Swaef and Marc James Roels) x1
+CLUSTER  x-maya-bazaar-1957: Maya Bazaar (1957; K.V. Reddy) x1 | Maya Bazaar (1957; Kadiri Venkata Reddy) x1
+CLUSTER  x-kisap-mata-1981: Kisap Mata (1981; Mike De Leon) x1 | Kisap Mata (1982; Mike de Leon) x1
+CLUSTER  x-tahia-ya-didou-1971: Tahia Ya Didou (1971; Mohamed Zinet) x1 | Tahia ya Didou ! (1971; Mohamed Zinet) x1
+CLUSTER  x-winter-ade-1988: Winter Ade (1988; Helke Misselwitz) x1 | Winter adé (1989; Helke Misselwitz) x1
+CLUSTER  x-my-friend-ivan-lapshin-1985: "my friend ivan lapshin" (1985; aleksei german) x1 | My Friend Ivan Lapshin (1985; Aleksei German) x1
+CLUSTER  x-freeze-die-come-to-life-1990: Freeze Die Come to Life (1990; Vitali Kanevsky) x1 | Freeze Die Come to Life (1990; Vitaly Kanevsky) x1
+DUP      craig-mclean: lists 'The Godfather Part II' more than once; counted once
+DONE     2115 voters, 21081 votes, 4456 films
