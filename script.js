@@ -323,6 +323,8 @@ function selectFilm(f, zoomTo) {
   const hiNodes = new Set([fNode.id, ...vNodes.map((n) => n.id)]);
   markGraph(hiNodes, new Set(), (l) => l.target.id === fNode.id);
   nodeLayer.selectAll("circle").classed("sel", (d) => d.id === fNode.id);
+  // The selected film gets its own larger label below; don't draw it twice.
+  labelLayer.selectAll("text").filter((d) => d.id === fNode.id).classed("hi", false);
 
   // Name the voters only when there are few enough to read.
   const voterLabels = vNodes.length <= 40
