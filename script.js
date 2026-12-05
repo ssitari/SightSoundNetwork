@@ -23,9 +23,21 @@ const extraNodeLayer = root.append("g").attr("class", "extra-nodes");
 const labelLayer = root.append("g").attr("class", "labels");
 const extraLabelLayer = root.append("g").attr("class", "labels extra-labels");
 
-const tooltip = d3.select("body").append("div").attr("class", "tt").style("opacity", 0);
+const tooltip = d3.select("body").append("div").attr("class", "tt").attr("aria-hidden", "true").style("opacity", 0);
 const statusEl = document.getElementById("status");
 const card = document.getElementById("card");
+const announceEl = document.getElementById("announce");
+const narrow = window.matchMedia("(max-width: 640px)");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const dur = (ms) => (reduceMotion.matches ? 0 : ms);
+
+// The circles are drawn for sighted users; assistive technology gets the
+// keyboard walk-through (announced via #announce) and the hidden film table.
+root.attr("aria-hidden", "true");
+svg.attr("tabindex", 0)
+  .attr("role", "application")
+  .attr("aria-label", "Network chart of films and the voters who chose them")
+  .attr("aria-describedby", "chartHelp");
 
 let width = window.innerWidth;
 let height = window.innerHeight;
@@ -38,10 +50,12 @@ const zoom = d3.zoom()
     root.style("--k", event.transform.k);
     currentZoom = event.transform.k;
     updateLabels();
+    if (kbd.on) placeKbdTooltip();
   });
 svg.call(zoom).on("dblclick.zoom", null);
 
-const state = { poll: "b", topN: 250, selected: null }; // poll: "c" | "d" | "b" (both) // selected: {kind, i}
+const state = { poll: "b", topN: 100, selected: null };
+const kbd = { on: false, film: null }; // keyboard focus: index into films, shown while the chart has focus // poll: "c" | "d" | "b" (both) // selected: {kind, i}
 let films = [], voters = [];
 let graph = null; // { nodes, links, nodeById, rankedSet, simulation, sel }
 const positions = new Map(); // node id -> {x, y}, kept across re-renders
@@ -136,7 +150,10 @@ function build() {
   nodes.forEach((n) => positions.set(n.id, { x: n.x, y: n.y }));
 
   const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  graph = { nodes, links, nodeById, rankedSet, simulation, rScale };
+  // Keyboard order: films by rank, then title.
+  const navFilms = nodes.filter((n) => n.kind === "film")
+    .sort((a, b) => rankOf(a.f) - rankOf(b.f) || a.f.t.localeCompare(b.f.t));
+  graph = { nodes, links, nodeById, rankedSet, simulation, rScale, navFilms };
 
   linkLayer.selectAll("line").data(links).join("line");
   nodeLayer.selectAll("circle")
@@ -172,7 +189,25 @@ function build() {
   document.getElementById("legDirector").style.display = state.poll === "c" ? "none" : "";
   document.getElementById("legSize").textContent =
     state.poll === "b" ? "Size = critics' + directors' votes" : `Size = votes in the ${poll.nouns}' poll`;
+  updateFilmTable(navFilms);
   fitTo(nodes, 0.9, 1.2, 0);
+  if (kbd.on) setKbd(Math.max(0, navFilms.findIndex((n) => n.f.i === kbd.film)), false);
+}
+
+// Text alternative to the chart for screen readers: the ranked films on show.
+function updateFilmTable(navFilms) {
+  const both = state.poll === "b";
+  const poll = POLL[state.poll];
+  document.getElementById("filmTableCaption").textContent =
+    `Films shown in the chart: the top ${state.topN} ` +
+    (both ? "by critics' and directors' votes combined" : `in the ${poll.nouns}' poll`) +
+    (navFilms.length > state.topN ? `, ${navFilms.length} films including ties` : "");
+  document.getElementById("filmTableHead").innerHTML =
+    `<tr><th scope="col">Rank</th><th scope="col">Film</th><th scope="col">Year</th><th scope="col">Director</th>` +
+    `<th scope="col">Votes</th>${both ? '<th scope="col">Critics</th><th scope="col">Directors</th>' : ""}</tr>`;
+  document.getElementById("filmTableBody").innerHTML = navFilms.map(({ f }) =>
+    `<tr><td>${rankOf(f)}</td><th scope="row">${esc(f.t)}</th><td>${esc(f.y)}</td><td>${esc(f.d)}</td>` +
+    `<td>${votesOf(f)}</td>${both ? `<td>${f.cv}</td><td>${f.dv}</td>` : ""}</tr>`).join("");
 }
 
 function draw() {
@@ -208,12 +243,18 @@ function updateStats(ranked, inPoll, links) {
 }
 
 // ── Selection ────────────────────────────────────────────────────────────────
-function select(kind, i, zoomTo = true) {
+function select(kind, i, zoomTo = true, focusCard = false) {
   clearSelection();
   state.selected = { kind, i };
   root.classed("focus", true);
   if (kind === "voter") selectVoter(voters[i], zoomTo);
   else selectFilm(films[i], zoomTo);
+  if (kind === "film") {
+    // Keep the keyboard position in step with the selected film.
+    const k = graph.navFilms.findIndex((n) => n.f.i === i);
+    if (k >= 0) kbd.film = i;
+  }
+  if (focusCard) card.querySelector("h2").focus();
 }
 
 function clearSelection() {
@@ -358,7 +399,7 @@ function showVoterCard(v) {
     if (graph.rankedSet.has(fi)) note = `<span class="rank">#${rankOf(f)}</span>`;
     else if (others.length) note = `<span class="sub">also ${[oc && `${oc} critic${oc > 1 ? "s" : ""}`, od && `${od} director${od > 1 ? "s" : ""}`].filter(Boolean).join(", ")}</span>`;
     else note = `<span class="only">no one else</span>`;
-    return `<li class="linkish" data-film="${fi}">${esc(f.t)} <span class="sub">${esc(f.y)}${f.d ? " · " + esc(f.d) : ""}</span> ${note}</li>`;
+    return `<li><button class="linkish" data-film="${fi}">${esc(f.t)} <span class="sub">${esc(f.y)}${f.d ? " · " + esc(f.d) : ""}</span> ${note}</button></li>`;
   }).join("");
 
   // Voters on screen with the most films in common.
@@ -368,10 +409,10 @@ function showVoterCard(v) {
   }));
   const best = [...overlap].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1] || voters[a[0]].n.localeCompare(voters[b[0]].n)).slice(0, 6);
   const bestItems = best.map(([ui, n]) =>
-    `<li class="linkish" data-voter="${ui}">${esc(voters[ui].n)} <span class="sub">${n} in common${state.poll === "b" ? " · " + POLL[voters[ui].ty].noun : ""}${voters[ui].co ? " · " + esc(voters[ui].co) : ""}</span></li>`).join("");
+    `<li><button class="linkish" data-voter="${ui}">${esc(voters[ui].n)} <span class="sub">${n} in common${state.poll === "b" ? " · " + POLL[voters[ui].ty].noun : ""}${voters[ui].co ? " · " + esc(voters[ui].co) : ""}</span></button></li>`).join("");
 
   card.innerHTML =
-    `<div class="card-head"><h2>${esc(v.n)}</h2><button class="icon-btn" data-close title="Close">✕</button></div>` +
+    `<div class="card-head"><h2 tabindex="-1">${esc(v.n)}</h2><button class="icon-btn" data-close title="Close" aria-label="Close details">✕</button></div>` +
     `<div class="meta">${poll.Noun}${v.j && v.j.toLowerCase() !== poll.noun ? " · " + esc(v.j) : ""}` +
     `${v.co ? " · " + esc(v.co) : ""}<br><a href="${BALLOT_URL}${encodeURIComponent(v.s)}" target="_blank" rel="noopener">Ballot on BFI ↗</a></div>` +
     `<h3>Their ${v.f.length} film${v.f.length === 1 ? "" : "s"} <span style="text-transform:none;letter-spacing:0">(ballots are unranked)</span></h3><ol>${filmItems}</ol>` +
@@ -391,9 +432,9 @@ function showFilmCard(f) {
   const rc = f.rcv === Infinity ? "unranked" : `#${f.rcv}`;
   const rd = f.rdv === Infinity ? "unranked" : `#${f.rdv}`;
   const items = inPoll.map((ui) =>
-    `<li class="linkish" data-voter="${ui}">${esc(voters[ui].n)}${voters[ui].co || state.poll === "b" ? ` <span class="sub">${[state.poll === "b" && POLL[voters[ui].ty].noun, voters[ui].co].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</li>`).join("");
+    `<li><button class="linkish" data-voter="${ui}">${esc(voters[ui].n)}${voters[ui].co || state.poll === "b" ? ` <span class="sub">${[state.poll === "b" && POLL[voters[ui].ty].noun, voters[ui].co].filter(Boolean).map(esc).join(" · ")}</span>` : ""}</button></li>`).join("");
   card.innerHTML =
-    `<div class="card-head"><h2>${esc(f.t)}</h2><button class="icon-btn" data-close title="Close">✕</button></div>` +
+    `<div class="card-head"><h2 tabindex="-1">${esc(f.t)}</h2><button class="icon-btn" data-close title="Close" aria-label="Close details">✕</button></div>` +
     `<div class="meta">${[f.y, f.d].filter(Boolean).map(esc).join(" · ")}</div>` +
     `<ul><li>Critics' poll: <span class="rank">${rc}</span> <span class="sub">${f.cv} vote${f.cv === 1 ? "" : "s"}</span></li>` +
     `<li>Directors' poll: <span class="rank">${rd}</span> <span class="sub">${f.dv} vote${f.dv === 1 ? "" : "s"}</span></li>` +
@@ -406,14 +447,105 @@ function showFilmCard(f) {
 function openCard() {
   card.classList.add("open");
   card.scrollTop = 0;
+  // On a phone the controls and the card would overlap: tuck the controls away.
+  if (narrow.matches) setPanelCollapsed(true);
 }
 
 card.addEventListener("click", (e) => {
   const el = e.target.closest("[data-film], [data-voter], [data-close]");
   if (!el) return;
-  if (el.hasAttribute("data-close")) { clearSelection(); return; }
-  if (el.dataset.film !== undefined) select("film", +el.dataset.film);
-  else select("voter", +el.dataset.voter);
+  // detail 0 = activated from the keyboard: move focus with the content.
+  const fromKeys = e.detail === 0;
+  if (el.hasAttribute("data-close")) { clearSelection(); if (fromKeys) svg.node().focus(); return; }
+  if (el.dataset.film !== undefined) select("film", +el.dataset.film, true, fromKeys);
+  else select("voter", +el.dataset.voter, true, fromKeys);
+});
+card.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { clearSelection(); svg.node().focus(); }
+});
+
+// ── Keyboard ─────────────────────────────────────────────────────────────────
+// The chart is one tab stop. Arrow keys step through the films on show by
+// rank; Enter opens the detail card (whose names are buttons, so voters are
+// reached from there); Escape clears; + / - / 0 zoom.
+function describeFilm(f, pos, total) {
+  const r = rankOf(f);
+  const votes = votesOf(f);
+  return `${f.t}${f.y ? ", " + f.y : ""}${f.d ? ", " + f.d : ""}. ` +
+    `${r === Infinity ? "Unranked" : "Number " + r}, ${votes} vote${votes === 1 ? "" : "s"}` +
+    `${state.poll === "b" ? `: ${f.cv} from critics, ${f.dv} from directors` : ""}. ` +
+    `Film ${pos + 1} of ${total}.`;
+}
+
+function setKbd(pos, announce = true) {
+  const list = graph.navFilms;
+  if (!list.length) return;
+  pos = Math.max(0, Math.min(list.length - 1, pos));
+  const n = list[pos];
+  kbd.on = true;
+  kbd.film = n.f.i;
+  nodeLayer.selectAll("circle").classed("kbd", (d) => d === n);
+  // Bring it into view if it is off screen.
+  const t = d3.zoomTransform(svg.node());
+  const [sx, sy] = t.apply([n.x, n.y]);
+  const m = 60;
+  if (sx < m || sx > width - m || sy < m || sy > height - m) {
+    svg.transition().duration(dur(300)).call(zoom.translateTo, n.x, n.y);
+  }
+  placeKbdTooltip();
+  if (announce) announceEl.textContent = describeFilm(n.f, pos, list.length);
+}
+
+function kbdNode() {
+  return graph && graph.navFilms.find((n) => n.f.i === kbd.film);
+}
+
+function placeKbdTooltip() {
+  const n = kbdNode();
+  if (!n) return;
+  const [sx, sy] = d3.zoomTransform(svg.node()).apply([n.x, n.y]);
+  showTooltip({ pageX: sx + n.r * currentZoom, pageY: sy }, n);
+}
+
+function clearKbd() {
+  kbd.on = false;
+  nodeLayer.selectAll("circle").classed("kbd", false);
+  hideTooltip();
+}
+
+svg.on("focus", () => {
+  // Only for keyboard focus; a mouse click on the chart shouldn't light a node.
+  if (!graph || !svg.node().matches(":focus-visible")) return;
+  const pos = graph.navFilms.findIndex((n) => n.f.i === kbd.film);
+  setKbd(pos < 0 ? 0 : pos);
+});
+svg.on("blur", clearKbd);
+svg.on("pointerdown.kbd", clearKbd); // the mouse takes over; arrow keys bring the ring back
+svg.on("keydown", (e) => {
+  if (!graph) return;
+  const list = graph.navFilms;
+  const cur = Math.max(0, list.findIndex((n) => n.f.i === kbd.film));
+  let pos = null;
+  switch (e.key) {
+    case "ArrowDown": case "ArrowRight": pos = kbd.on ? cur + 1 : cur; break;
+    case "ArrowUp": case "ArrowLeft": pos = kbd.on ? cur - 1 : cur; break;
+    case "PageDown": pos = cur + 10; break;
+    case "PageUp": pos = cur - 10; break;
+    case "Home": pos = 0; break;
+    case "End": pos = list.length - 1; break;
+    case "Enter": case " ":
+      if (kbd.on) { e.preventDefault(); select("film", kbd.film, true, true); }
+      return;
+    case "Escape":
+      if (state.selected) { clearSelection(); announceEl.textContent = "Selection cleared."; }
+      return;
+    case "+": case "=": svg.transition().duration(dur(250)).call(zoom.scaleBy, 1.5); break;
+    case "-": case "_": svg.transition().duration(dur(250)).call(zoom.scaleBy, 1 / 1.5); break;
+    case "0": fitTo(graph.nodes, 0.9, 1.2, 400); break;
+    default: return;
+  }
+  e.preventDefault();
+  if (pos !== null) setKbd(pos);
 });
 
 // ── Tooltip ──────────────────────────────────────────────────────────────────
@@ -455,11 +587,21 @@ function fitTo(nodes, fill, maxK, duration) {
   if (!nodes.length) return;
   const x0 = d3.min(nodes, (n) => n.x - n.r), x1 = d3.max(nodes, (n) => n.x + n.r);
   const y0 = d3.min(nodes, (n) => n.y - n.r), y1 = d3.max(nodes, (n) => n.y + n.r);
-  // On wide screens the open detail card covers the right side; fit to what is left.
-  const w = card.classList.contains("open") && width > 640 ? width - card.offsetWidth - 36 : width;
-  const k = Math.min(maxK, fill * Math.min(w / Math.max(x1 - x0, 1), height / Math.max(y1 - y0, 1)));
-  const t = d3.zoomIdentity.translate(w / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
-  (duration ? svg.transition().duration(duration) : svg).call(zoom.transform, t);
+  // Fit to the part of the screen the panels leave free: on wide screens the
+  // open card covers the right side; on phones the panel header sits on top
+  // and the open card covers the bottom half.
+  const open = card.classList.contains("open");
+  let top = 0, bottom = height;
+  if (narrow.matches) {
+    top = document.getElementById("panel").getBoundingClientRect().bottom + 8;
+    if (open) bottom = card.getBoundingClientRect().top - 8;
+    if (bottom - top < 120) { top = 0; bottom = height; } // panel expanded: don't squeeze
+  }
+  const w = open && !narrow.matches ? width - card.offsetWidth - 36 : width;
+  const h = bottom - top;
+  const k = Math.min(maxK, fill * Math.min(w / Math.max(x1 - x0, 1), h / Math.max(y1 - y0, 1)));
+  const t = d3.zoomIdentity.translate(w / 2, top + h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  (dur(duration) ? svg.transition().duration(dur(duration)) : svg).call(zoom.transform, t);
 }
 
 // ── Drag ─────────────────────────────────────────────────────────────────────
@@ -511,20 +653,36 @@ function buildSearch() {
       clearSelection();
       statusEl.textContent = "Laying out the network…";
       statusEl.style.display = "block";
-      setTimeout(() => { build(); statusEl.style.display = "none"; select(keep.kind, keep.i); }, 30);
+      setTimeout(() => { build(); statusEl.style.display = "none"; select(keep.kind, keep.i, true, true); }, 30);
       return;
     }
-    select(hit.kind, hit.i);
+    select(hit.kind, hit.i, true, true);
   });
 }
 
 function setSeg(id, value) {
-  document.querySelectorAll(`#${id} button`).forEach((b) => b.classList.toggle("on", b.dataset.v === String(value)));
+  document.querySelectorAll(`#${id} button`).forEach((b) => {
+    const on = b.dataset.v === String(value);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
 }
 
 function setPollButtons() {
-  document.querySelectorAll("#pollSeg button").forEach((b) =>
-    b.classList.toggle("on", state.poll === "b" || state.poll === b.dataset.v));
+  document.querySelectorAll("#pollSeg button").forEach((b) => {
+    const on = state.poll === "b" || state.poll === b.dataset.v;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+}
+
+function setPanelCollapsed(collapsed) {
+  const toggle = document.getElementById("panelToggle");
+  document.getElementById("panel").classList.toggle("collapsed", collapsed);
+  toggle.textContent = collapsed ? "▸" : "▾";
+  toggle.setAttribute("aria-expanded", !collapsed);
+  toggle.setAttribute("aria-label", collapsed ? "Show controls" : "Hide controls");
+  toggle.title = collapsed ? "Expand" : "Collapse";
 }
 
 function wireControls() {
@@ -546,11 +704,15 @@ function wireControls() {
   document.getElementById("resetZoom").addEventListener("click", () => fitTo(graph.nodes, 0.9, 1.2, 500));
   svg.on("click", clearSelection);
 
-  document.getElementById("panelToggle").addEventListener("click", () => {
-    const panel = document.getElementById("panel");
-    panel.classList.toggle("collapsed");
-    document.getElementById("panelToggle").textContent = panel.classList.contains("collapsed") ? "▸" : "▾";
-  });
+  document.getElementById("panelToggle").addEventListener("click", () =>
+    setPanelCollapsed(!document.getElementById("panel").classList.contains("collapsed")));
+
+  // On phones the controls start tucked away (and the legend closed inside
+  // them) so the network gets the screen.
+  if (narrow.matches) {
+    setPanelCollapsed(true);
+    document.getElementById("legend").open = false;
+  }
 
   window.addEventListener("resize", () => {
     width = window.innerWidth;

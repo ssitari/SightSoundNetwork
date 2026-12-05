@@ -13,7 +13,7 @@ Built with [D3.js](https://d3js.org). No build step for the page: plain HTML, CS
 ## What it does
 
 - **Both polls together, or either alone.** Critics (blue) and directors (pink) start out together, with films ranked and sized by their combined votes. BFI publishes the two polls separately, so the combined ranking is this project's, not BFI's. The Critics and Directors buttons switch to either poll on its own, with BFI's own counts.
-- **Top 100 or top 250.** 4,456 different films received at least one vote, and 2,484 of them only one, far too many to draw. The page draws the top 100 or 250 films (ties at the cut-off included) and every voter who chose at least one of them.
+- **Top 100 or top 250.** 4,456 different films received at least one vote, and 2,484 of them only one, far too many to draw. The page draws the top 100 films (or, at the press of a button, the top 250, with ties at the cut-off included) and every voter who chose at least one of them.
 - **Click a voter** to light up their ballot. Their picks outside the top 100/250 appear as a pale ring around them, with dashed links to other voters who shared one. The detail card lists their films, the voters on screen they have most in common with, and a link to their ballot on the BFI site.
 - **Click a film** to see its rank and votes in each poll and everyone who chose it.
 - **Search** for any voter, or any film that received a vote, by name.
@@ -24,6 +24,14 @@ Built with [D3.js](https://d3js.org). No build step for the page: plain HTML, CS
 | Click a name in the card | Jump to that voter or film |
 | Click the background or ✕ | Clear the selection |
 | Scroll / drag | Zoom / pan (labels appear as you zoom in) |
+
+### Keyboard and screen readers
+
+The chart is a single Tab stop. Arrow keys step through the films on show in rank order (Page Up / Page Down by ten, Home / End to the ends), with a focus ring and tooltip on the current film; each step is announced to screen readers ("Vertigo, 1958, Alfred Hitchcock. Number 2, 245 votes: 208 from critics, 37 from directors"). Enter opens the film's card and moves focus to it. The names in a card are buttons, so voters and their ballots are reached from there. Escape clears the selection and returns to the chart; + / − / 0 zoom.
+
+The individual circles are hidden from assistive technology. The films on show are also listed in a visually hidden table (rank, title, year, director, votes) that follows the chart.
+
+On phones the controls start collapsed (the legend is collapsible too) and tuck away again when a card opens.
 
 ---
 
